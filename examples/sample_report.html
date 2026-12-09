@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>DARK-WEBSCAN Report</title><style>
+body{background:#0a0e12;color:#d6deeb;font-family:Consolas,Menlo,monospace;
+margin:0;padding:24px}
+h1{color:#00ff9c;margin:0 0 4px}
+.sub{color:#7fdbca;margin-bottom:20px}
+.card{background:#11161d;border:1px solid #1f6f4a;border-radius:8px;
+padding:16px;margin:16px 0}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #263238;padding:8px;text-align:left;vertical-align:top;
+word-break:break-word}
+th{background:#0d2818;color:#00ff9c}
+.CRITICAL{color:#ff1744;font-weight:bold}.HIGH{color:#ff5252;font-weight:bold}
+.MEDIUM{color:#ffb300;font-weight:bold}.LOW{color:#40c4ff;font-weight:bold}
+.INFO{color:#69f0ae;font-weight:bold}
+a{color:#40c4ff}
+.footer{color:#78909c;margin-top:24px;font-size:13px}
+</style></head><body>
+<h1>DARK-WEBSCAN v3.5.0</h1>
+<div class='sub'>Website Vulnerability Scanner by DARK IBRAHIM &middot; <a href='https://github.com/darkibrahim193-tech'>GitHub</a> &middot; Telegram @Hunter_1B4H14<br>Generated 2026-12-09 01:43 UTC</div>
+<div class='card'><h2>Target: http://127.0.0.1:33277/?id=1&amp;q=hello</h2>
+<p>Duration: 0.17s &middot; Pages crawled: 2 &middot; Injection points: 3 &middot; Requests: 58</p>
+<p><span class='CRITICAL'>CRITICAL: 4</span> &middot; <span class='HIGH'>HIGH: 5</span> &middot; <span class='MEDIUM'>MEDIUM: 12</span> &middot; <span class='LOW'>LOW: 1</span> &middot; <span class='INFO'>INFO: 2</span></p>
+<h3>Security Headers</h3><table><tr><th>Header</th><th>Grade</th></tr>
+<tr><td>Content-Security-Policy</td><td>Missing</td></tr>
+<tr><td>X-Frame-Options</td><td>Missing</td></tr>
+<tr><td>X-Content-Type-Options</td><td>Missing</td></tr>
+<tr><td>Referrer-Policy</td><td>Missing</td></tr>
+<tr><td>Permissions-Policy</td><td>Missing</td></tr>
+<tr><td>Strict-Transport-Security</td><td>Missing</td></tr>
+</table>
+<h3>Fingerprint</h3><table>
+<tr><td>Server</td><td>LabServer/1.0 Python/3.12.3</td></tr>
+<tr><td>Generator</td><td>LabCMS 1.0</td></tr>
+</table>
+<h3>Findings (24)</h3>
+<table><tr><th>Severity</th><th>Type</th><th>URL</th><th>Parameter</th><th>Payload</th><th>Evidence</th><th>Remediation</th></tr>
+<tr><td class='CRITICAL'>CRITICAL</td><td>SQL Injection (Error-Based)</td><td>http://127.0.0.1:33277/</td><td>id</td><td>1&#x27;</td><td>MySQL error signature: ve an error in your SQL syntax; check the manual that corresponds to your MySQL server version</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='CRITICAL'>CRITICAL</td><td>SQL Injection (Error-Based)</td><td>http://127.0.0.1:33277/</td><td>q</td><td>hello&#x27;</td><td>MySQL error signature: ve an error in your SQL syntax; check the manual that corresponds to your MySQL server version</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='CRITICAL'>CRITICAL</td><td>SQL Injection (Error-Based)</td><td>http://127.0.0.1:33277/search</td><td>name</td><td>test&#x27;</td><td>MySQL error signature: ve an error in your SQL syntax; check the manual that corresponds to your MySQL server version</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='CRITICAL'>CRITICAL</td><td>Exposed Path: /.env</td><td>http://127.0.0.1:33277/.env</td><td></td><td></td><td>HTTP 200, Content-Type text/html, 27 bytes (content not stored in report)</td><td>Remove /.env from the public web root or block access to it at the server.</td></tr>
+<tr><td class='HIGH'>HIGH</td><td>SQL Injection (Boolean-Based Blind)</td><td>http://127.0.0.1:33277/</td><td>id</td><td>1&#x27; AND &#x27;1&#x27;=&#x27;1  /  1&#x27; AND &#x27;1&#x27;=&#x27;2</td><td>TRUE condition matched baseline (1.00 similarity), FALSE condition differed (0.01 similarity)</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='HIGH'>HIGH</td><td>SQL Injection (Boolean-Based Blind)</td><td>http://127.0.0.1:33277/</td><td>q</td><td>hello&#x27; AND &#x27;1&#x27;=&#x27;1  /  hello&#x27; AND &#x27;1&#x27;=&#x27;2</td><td>TRUE condition matched baseline (1.00 similarity), FALSE condition differed (0.01 similarity)</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='HIGH'>HIGH</td><td>SQL Injection (Boolean-Based Blind)</td><td>http://127.0.0.1:33277/search</td><td>name</td><td>test&#x27; AND &#x27;1&#x27;=&#x27;1  /  test&#x27; AND &#x27;1&#x27;=&#x27;2</td><td>TRUE condition matched baseline (1.00 similarity), FALSE condition differed (0.01 similarity)</td><td>Use parameterized queries / prepared statements for every database call and validate input types on the server side.</td></tr>
+<tr><td class='HIGH'>HIGH</td><td>Reflected XSS</td><td>http://127.0.0.1:33277/</td><td>q</td><td>&lt;darkxss7351&gt;</td><td>Marker payload reflected unescaped in HTML context</td><td>Encode output for its context (HTML, attribute, JavaScript) and validate input on the server side; deploy a strict Content-Security-Policy as a second layer.</td></tr>
+<tr><td class='HIGH'>HIGH</td><td>Reflected XSS</td><td>http://127.0.0.1:33277/search</td><td>name</td><td>&lt;darkxss7351&gt;</td><td>Marker payload reflected unescaped in HTML context</td><td>Encode output for its context (HTML, attribute, JavaScript) and validate input on the server side; deploy a strict Content-Security-Policy as a second layer.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: Content-Security-Policy</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Content-Security-Policy header is missing</td><td>Add a strict Content-Security-Policy, e.g. default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;; frame-ancestors &#x27;none&#x27;.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: X-Frame-Options</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>X-Frame-Options header is missing</td><td>Add X-Frame-Options: DENY (or SAMEORIGIN) to block clickjacking.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: X-Content-Type-Options</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>X-Content-Type-Options header is missing</td><td>Add X-Content-Type-Options: nosniff.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: Referrer-Policy</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Referrer-Policy header is missing</td><td>Add Referrer-Policy: strict-origin-when-cross-origin.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: Permissions-Policy</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Permissions-Policy header is missing</td><td>Add a Permissions-Policy disabling unused features, e.g. camera=(), microphone=(), geolocation=().</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Security Header Missing: Strict-Transport-Security</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Strict-Transport-Security header is missing</td><td>Add Strict-Transport-Security: max-age=31536000; includeSubDomains.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Potential DOM XSS (innerHTML with location.hash)</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Inline script uses innerHTML together with user input source location.hash</td><td>Avoid dangerous DOM sinks with untrusted data; use textContent instead of innerHTML and never pass user input to eval or document.write.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Potential DOM XSS (innerHTML with location.hash)</td><td>http://127.0.0.1:33277/page2</td><td></td><td></td><td>Inline script uses innerHTML together with user input source location.hash</td><td>Avoid dangerous DOM sinks with untrusted data; use textContent instead of innerHTML and never pass user input to eval or document.write.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Open Redirect</td><td>http://127.0.0.1:33277/</td><td>next</td><td>https://example.com/dark-webscan-redirect-check</td><td>HTTP 302 redirect to attacker-controlled host: https://example.com/dark-webscan-redirect-check</td><td>Redirect only to an allow-list of local paths; never reflect user input into Location.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Open Redirect</td><td>http://127.0.0.1:33277/</td><td>url</td><td>https://example.com/dark-webscan-redirect-check</td><td>HTTP 302 redirect to attacker-controlled host: https://example.com/dark-webscan-redirect-check</td><td>Redirect only to an allow-list of local paths; never reflect user input into Location.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>Open Redirect</td><td>http://127.0.0.1:33277/</td><td>redirect</td><td>https://example.com/dark-webscan-redirect-check</td><td>HTTP 302 redirect to attacker-controlled host: https://example.com/dark-webscan-redirect-check</td><td>Redirect only to an allow-list of local paths; never reflect user input into Location.</td></tr>
+<tr><td class='MEDIUM'>MEDIUM</td><td>No TLS (Plain HTTP)</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Target is served over plain HTTP</td><td>Serve the site over HTTPS with a valid certificate and redirect HTTP to HTTPS.</td></tr>
+<tr><td class='LOW'>LOW</td><td>Cookie Missing Security Flags</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td>sessionid</td><td></td><td>Cookie &#x27;sessionid&#x27; missing flags: HttpOnly, Secure, SameSite</td><td>Set HttpOnly, Secure and SameSite=Lax (or Strict) on every cookie.</td></tr>
+<tr><td class='INFO'>INFO</td><td>Technology Fingerprint</td><td>http://127.0.0.1:33277/?id=1&amp;q=hello</td><td></td><td></td><td>Server: LabServer/1.0 Python/3.12.3; Generator: LabCMS 1.0</td><td>Remove version banners (Server, X-Powered-By, generator meta) where practical.</td></tr>
+<tr><td class='INFO'>INFO</td><td>Disclosure File Present: robots.txt</td><td>http://127.0.0.1:33277/robots.txt</td><td></td><td></td><td>robots.txt answered HTTP 200 (32 bytes); review listed paths for sensitive locations</td><td>Keep robots.txt free of sensitive or administrative paths.</td></tr>
+</table>
+</div>
+<div class='footer'>DARK-WEBSCAN v3.5.0 &middot; DARK IBRAHIM &middot; For authorized security testing only.</div></body></html>
